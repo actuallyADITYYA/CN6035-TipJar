@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id            String   @id @default(cuid())
+  walletAddress String   @unique
+  displayName   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Tip {
+  id               String   @id @default(cuid())
+  senderAddress    String
+  recipientAddress String
+  amount           String
+  message          String?
+  txHash           String   @unique
+  createdAt        DateTime @default(now())
+}
